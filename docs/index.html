@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index of the ICEYE open radar archive</title>
+<meta name="description" content="Find free ICEYE radar images by place, date, mode and angle, and see which pairs fit for interferometry.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M2 11 6 3l8 2-4 8z' fill='%23257de0'/></svg>">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section id="panel" aria-label="Search">
+    <header>
+      <h1>Open radar images from ICEYE</h1>
+      <p id="intro">Loading the index</p>
+    </header>
+    <div id="search">
+      <form id="filters">
+        <label class="wide">Place or image name <input id="text" type="search" placeholder="Vietnam" autocomplete="off"></label>
+        <label>Mode <select id="mode"><option value="">All modes</option></select></label>
+        <label>Satellite <select id="satellite"><option value="">All satellites</option></select></label>
+        <label>From <input id="from" type="date"></label>
+        <label>To <input id="to" type="date"></label>
+        <label class="check"><input id="complex" type="checkbox"> With complex data</label>
+        <label class="check"><input id="again" type="checkbox"> Same view taken again</label>
+      </form>
+      <p id="count" role="status"></p>
+      <ol id="list"></ol>
+      <button id="more" type="button" hidden>Show more</button>
+    </div>
+    <article id="detail" hidden></article>
+    <footer>
+      Updated <span id="updated"></span>. Images © ICEYE, CC BY 4.0.
+      <a href="https://iceye-open-data-catalog.s3.us-west-2.amazonaws.com/catalog.json">Original catalogue</a>
+    </footer>
+  </section>
+  <div id="map" role="region" aria-label="Map of the images"></div>
+</main>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
